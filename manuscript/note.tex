@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A normalizer form of the Fischer–Clifford count for Khaefi and Seiedali’s subgroup problem for involutions},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Finite groups and involutions; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A normalizer form of the Fischer--Clifford count\\
+for Khaefi and Seiedali's subgroup problem for involutions}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the first Problem of Khaefi and Seiedali (arXiv:2611.00893v1,
+\S4, p.~12) by specializing the Fischer--Clifford class count
+(Fischer, 1991; see Ali, 2001, pp.~48--52) to involutory automorphisms
+$\alpha$ of finite groups $G$. The twisted image
+$W=\{\alpha(g^{-1})g:g\in G\}$ is a subgroup precisely when
+$N=\langle W\rangle$ is abelian and $\alpha$ acts nontrivially on
+$N_G(K)/K$ for every subgroup $K$ of index two in $N$.
+We prove this by counting affine orbits on $N/2N$.
+If $G$ has an abelian subgroup $A$ of index two, then $W$ is always
+a subgroup of $G$, and $W\le A$ exactly when $\alpha(A)=A$.
+\end{abstract}
+
+\section{The subgroup problem}
+Let $G$ be a finite group and $\alpha$ an automorphism with $\alpha^2=1$.
+In a generalized Cayley graph the connection set must avoid
+$\omega_\alpha(G)=\{\alpha(g^{-1})g:g\in G\}$ to exclude loops
+\cite[p.~2]{KS}. The first of Khaefi and Seiedali's two closing problems
+\cite[\S4, p.~12, after Corollary~4.8]{KS} reads
+\begin{quote}
+``For which finite groups $G$ is $\omega_\alpha(G)$ a subgroup of $G$ for
+every involutory automorphism $\alpha$?''
+\end{quote}
+For an involution the set is also the twisted conjugacy class
+$\{x^{-1}\alpha(x):x\in G\}$ of the identity, by taking $x=\alpha(g)$.
+Bardakov, Nasybullov and Neshchadim \cite[pp.~3--4, Proposition~1]{BNN}
+prove that this class is normal whenever it is a subgroup.
+Khaefi and Seiedali \cite[Lemma~4.3, pp.~8--9]{KS} prove the subgroup
+property when $\alpha$ preserves a cyclic subgroup of index two.
+Theorem~\ref{thm:main} tests the action of $\alpha$ on sections of $G$.
+Section~3 relates this test to character criteria, and Section~4 extends
+the cyclic case.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite group, $\alpha\in\operatorname{Aut}(G)$ with $\alpha^2=1$,
+$W=\{\alpha(g^{-1})g:g\in G\}$ and $N=\langle W\rangle$.
+Then $W$ is a subgroup of $G$ if and only if
+\begin{enumerate}
+\item $N$ is abelian, and
+\item for each $K\le N$ with $[N:K]=2$, the automorphism induced by
+$\alpha$ on $N_G(K)/K$ is nonidentity, where
+$N_G(K)=\{h\in G:hKh^{-1}=K\}$.
+\end{enumerate}
+The first condition ensures that all the indicated actions are defined.
+\end{theorem}
+
+Thus the groups sought are exactly those passing both tests for every such
+$\alpha$. Including the identity changes nothing, since then $W=\{1\}$.
+
+\section{Proof of Theorem~\ref{thm:main}}
+Put $d(g)=\alpha(g)g^{-1}$. Replacing $g$ by $g^{-1}$ in the definition of
+$W$ gives $W=d(G)$. The identities
+\[
+ d(gh)=d(g)\,g d(h)g^{-1},\qquad \alpha(d(g))=d(g)^{-1}
+\]
+give $g d(h)g^{-1}=d(g)^{-1}d(gh)\in N$ and show that $\alpha$ inverts
+the generators of $N$. In particular $N$ is normal, as in
+\cite[Lemma~3.3, pp.~4--5]{KS}. If $W$ is a subgroup, then $W=N$,
+so inversion on $N$ is an automorphism. Comparing $(xy)^{-1}$ with
+$x^{-1}y^{-1}$ gives commutativity.
+
+Assume henceforth that $N$ is abelian. Then $\alpha$ inverts all of $N$
+and preserves each $K\le N$, hence also $N_G(K)$. Write $N$ additively.
+Since $d(n)=-2n$ for $n\in N$, we have $d(ng)=-2n+d(g)$.
+Thus $W$ is a union of full cosets of $2N$. On the vector space
+$V=N/2N$ over $\mathbb F_2$, let $T_g$ denote conjugation by $g$ and
+put $b_g=d(g)+2N$. The identity $b_{gh}=b_g+T_gb_h$ makes
+$g\cdot v=b_g+T_gv$ an action. Its orbit of zero is the projection of $W$.
+Consequently $W=N$ exactly when the action is transitive. For a related
+affine reduction in computing conjugacy classes, see Mecky and Neub\"user
+\cite[\S2, pp.~282--283, and \S5, p.~288]{MN}.
+
+\paragraph{Counting the orbits.}
+For each linear functional $\ell\in V^*$ let $\chi_\ell(v)=(-1)^{\ell(v)}$.
+These functions form a basis of the real functions on $V$. Indeed, two
+distinct ones have zero inner product under summation over $V$, since
+translating by a vector on which the functionals differ reverses the
+sign of their product. There are $|V|$ such functions.
+
+The number of orbits is the dimension of the invariant functions, which
+are constant on each orbit. The averaging map
+$Pf(v)=|G|^{-1}\sum_{g\in G}f(g\cdot v)$ projects onto these functions,
+so its trace counts the orbits. Since
+$\chi_\ell(g\cdot v)=(-1)^{\ell(b_g)}\chi_{\ell T_g}(v)$, we get
+\[
+ \operatorname{tr} P
+ =\frac{1}{|G|}\sum_{\ell\in V^*}\ \sum_{g\in H_\ell}(-1)^{\ell(b_g)},
+ \qquad H_\ell=\{g\in G:\ell T_g=\ell\}.
+\]
+On $H_\ell$ the map $g\mapsto\ell(b_g)$ is a homomorphism to $\mathbb F_2$
+by the formula for $b_{gh}$. The inner sum is $|H_\ell|$ if this homomorphism
+vanishes and zero otherwise, since a nonzero homomorphism has two equal
+fibres. The zero functional already contributes one to the trace.
+Transitivity is therefore equivalent to
+\[
+ \text{for each }0\ne\ell\in V^*\text{ there exists }h\in H_\ell
+ \text{ with }\ell(b_h)=1. \tag{1}
+\]
+
+\paragraph{Returning to the group.}
+Every index-two subgroup $K$ of $N$ contains $2N$ and is the inverse
+image of the kernel of a unique nonzero $\ell\in V^*$, since $N/K$ has
+order two. Conversely every such $\ell$ gives an index-two subgroup.
+By uniqueness, preserving this kernel is equivalent to fixing $\ell$,
+so $H_\ell=N_G(K)$. For $h$ in this normalizer, $\ell(b_h)=1$ means
+$\alpha(h)h^{-1}\notin K$, or equivalently $\alpha(h)K\ne hK$.
+This proves the equivalence. In fact, if $r$ denotes the number of affine
+orbits, then
+\[
+ r=1+\#\{\text{$G$-conjugacy classes of $K\le N$ of index two for which
+ the test fails}\}. \tag{2}
+\]
+To see that failure is constant on a conjugacy class, put
+$\ell'=\ell T_{g^{-1}}$. For $h\in H_\ell$, the cocycle identity gives
+\[
+ \ell'(b_{ghg^{-1}})=\ell'(b_g)+\ell(b_h)+\ell T_h(b_{g^{-1}})
+ =\ell(b_h),
+\]
+since $\ell T_h=\ell$ and $b_{g^{-1}}=-T_{g^{-1}}b_g$.
+Thus each failing class contributes $[G:H_\ell]|H_\ell|/|G|=1$.
+For abelian $N$ of odd order, $2N=N$ and there are no index-two subgroups.
+\hfill$\square$
+
+\newpage
+\section{The class count behind the criterion}
+
+Return to multiplicative notation. In the semidirect product
+$H=G\rtimes\langle t\rangle$, where $t$ has order two and $tgt^{-1}=\alpha(g)$,
+we have
+\[
+ g(tn)g^{-1}=t\,d(g)\,gng^{-1}\qquad(g\in G,\ n\in N).
+\]
+In particular the conjugacy class of $t$ is $tW$, since $t$ centralizes
+itself and $H=G\langle t\rangle$. It is a coset of a subgroup exactly
+when $W$ is a subgroup, in which case it is $tN$.
+
+\paragraph{A character test.}
+Murai \cite[Definition~3.1, p.~5, and Corollary~3.5, p.~6]{Mu}
+characterizes classes that are subgroup cosets. Applied to $t$, the
+condition is that $|\chi(t)|$ be either $0$ or $\chi(1)$ for every
+irreducible complex character $\chi$ of $H$. For noncentral $t$, Burkett
+and Lewis \cite[Lemma~3 and Corollary~4, pp.~357--358]{BL} give the
+commutator form of this test. If $t$ is central, then $\alpha=1$ and
+$W=\{1\}$. Theorem~\ref{thm:main} replaces the characters of $H$ by
+normalizers in $G$.
+
+\paragraph{Why the index is two.}
+Suppose $N$ is abelian. Identify $tN$ with $N$ by $tn\mapsto n$.
+Conjugation by $u\in N$ translates $n$ by the factor $u^{-2}$.
+Hence after taking $N$-orbits the remaining set is $V=N/2N$.
+Conjugation by $t$ acts trivially there, so the $H$-classes in $tN$
+are precisely the affine orbits counted in (2).
+
+We spell out how (2) specializes the Fischer--Clifford matrix count
+\cite{F}, using Ali's formulation \cite[\S5.1, pp.~48--49, and
+\S5.1.1, p.~52, properties (a), (d)]{Ali}.
+In $L=H/2N$ the subgroup $V$ is elementary abelian, and the image of
+$t$ in $L/V$ is central. The columns count the classes above this
+element. The rows run over $L$-orbits of characters $\lambda$ of $V$
+whose stabilizer $I$ contains the image of $t$ and for which $tV$
+is regular in $I/V$. Indeed, the only class in $I/V$ that can map
+into the specified central class is the singleton $\{tV\}$.
+The matrix is square, so these two counts coincide.
+
+Here we use the same letters for elements and their images in $L$.
+Every $\lambda$ has the form $\chi_\ell$, and $t$ fixes each one.
+To see the regularity condition explicitly, take representatives
+$s(a)$ for $a\in I/V$, with $s(tV)=t$. The factor set, up to inversion, is
+\[
+ f(a,b)=\lambda\bigl(s(a)s(b)s(ab)^{-1}\bigr).
+\]
+Indeed, extending $\lambda$ to the function $v s(a)\mapsto\lambda(v)$
+gives this multiplication factor because $I$ fixes $\lambda$.
+Regularity means $f(tV,a)=f(a,tV)$ for all $a$
+\cite[Definition~3.3.2, p.~33]{Ali}. Taking the ratio, this says
+$\lambda(tht^{-1}h^{-1})=1$ for every $h\in I$.
+Changing a representative by an element of $V$ has no effect since
+$t$ centralizes $V$. It suffices to test the lifts $h\in G$ fixing
+$\lambda$, as $H=G\langle t\rangle$. For these lifts the condition
+is $\ell(b_h)=0$. Thus the trivial character gives one row, and each
+other row corresponds to a conjugacy class of failed tests in (2).
+
+\paragraph{Formal statements.}
+The definitions \texttt{omega} and \texttt{OmegaIsSubgroup} in
+\href{https://github.com/the-omega-institute/trureturing/blob/af9b3917c1a5c9f050e1ce84c6cb71ee4d8918b8/D5/S3/FiniteGroups/GeneralizedCayley/CayleyAlgebra.lean}{\texttt{CayleyAlgebra.lean}}
+specify $W$ and its subgroup property. In \href{https://github.com/the-omega-institute/trureturing/blob/af9b3917c1a5c9f050e1ce84c6cb71ee4d8918b8/D5/S3/FiniteGroups/GeneralizedCayley/TwistedImageNormalizerCriterion.lean}{\texttt{TwistedImageNormalizerCriterion.lean}},
+the Lean declaration
+\texttt{twistedImage\_isSubgroup\_iff\_normalizerSectionCriterion}
+gives Theorem~\ref{thm:main} for one automorphism, and \texttt{result}
+gives the equivalence for all involutions. The file uses the normal
+closure, equal here to $N$ by the identity for $d(gh)$.
+In \href{https://github.com/the-omega-institute/trureturing/blob/af9b3917c1a5c9f050e1ce84c6cb71ee4d8918b8/D5/S3/FiniteGroups/GeneralizedCayley/FiniteAffineOrbit.lean}{\texttt{FiniteAffineOrbit.lean}},
+\texttt{surjective\_iff} gives the equivalence of surjectivity of $g\mapsto b_g$
+and (1). The orbit count (2) and the arguments in Sections~3 and~4 are written proofs.
+
+\newpage
+\section{Abelian subgroups of index two}
+
+Khaefi and Seiedali's Lemma~4.3 \cite[pp.~8--9]{KS} treats an invariant
+cyclic subgroup. The next proof also handles two distinct abelian
+subgroups interchanged by the involution.
+
+\begin{corollary}\label{cor:index}
+Let $G$ be a finite group with an abelian subgroup $A$ of index two.
+For every $\alpha\in\operatorname{Aut}(G)$ with $\alpha^2=1$,
+the set $W=\{\alpha(g^{-1})g:g\in G\}$ is a subgroup of $G$.
+Moreover, $W\le A$ if and only if $\alpha(A)=A$.
+\end{corollary}
+\begin{proof}
+Write $d(g)=\alpha(g)g^{-1}$, so $W=d(G)$. If $W\subseteq A$, then
+$\alpha(a)=d(a)a\in A$ for all $a\in A$, so $\alpha(A)=A$.
+Conversely, if $\alpha(A)=A$, then $\alpha$ acts trivially on $G/A$
+and $W\subseteq A$. In this case the restriction of $d$ to $A$
+is a homomorphism with image $B$. Choose $s\notin A$ and put $c=d(s)$.
+Since $A$ is abelian, $d(as)=d(a)c$ for $a\in A$.
+Thus $W=B\cup Bc$, a subgroup since $c^{-2}=d(c)\in B$.
+
+Suppose $\alpha(A)\ne A$. The intersection $C=A\cap\alpha(A)$ is central,
+since the two abelian subgroups generate $G$. The two quotient maps give
+$G/C\cong G/A\times G/\alpha(A)$, since $A\alpha(A)=G$.
+Thus $G/C$ is a Klein four-group. Choose $x\in A\setminus C$ and put
+$y=\alpha(x)$. The four cosets of $C$ have representatives $1,x,y,xy$.
+
+Since $\alpha(C)=C$, $B=d(C)$ is a central $\alpha$-invariant subgroup, and $d(ug)=d(u)d(g)$ for $u\in C$.
+Thus $W$ is a union of $B$-cosets. Work modulo $B$, where $\alpha$ fixes
+$C$ pointwise and $y^2=\alpha(x^2)=x^2$. Writing $c=yx^{-1}$, we obtain
+\[
+ d(1)=1,\qquad d(x)=c,\qquad d(y)=c^{-1},\qquad
+ d(xy)=yx y^{-1}x^{-1}=(yx^{-1})^2=c^2.
+\]
+Here $xy^{-1}=x^{-1}y$ because $x^2=y^2\in C$. Since $d(xy)$ lies in $C$ and
+$\alpha$ inverts it, $c^4=1$ modulo $B$. The four values therefore fill
+$\langle cB\rangle$ in $G/B$, and $W$ is its full inverse image.
+\end{proof}
+
+\begin{example}
+Bardakov, Nasybullov and Neshchadim \cite[Proposition~10, p.~11]{BNN}
+compute the class for conjugation by $t=(12)(34)$ in $A_4$.
+This already shows why index three is different. The image is unchanged
+in $G=S_4$, since in both groups the conjugates of $t$
+are all three double transpositions (cycle the letters $1,2,3$).
+Together with $1$ these form a Klein four-group $D$ of index three in $A_4$. Hence $W=\{t(gtg^{-1}):g\in G\}=D\setminus\{t\}$ generates
+$D$ but misses $t$. For $K=\langle t\rangle$, the normalizer centralizes
+$t$, so the test fails. All three index-two subgroups of $D$ are $G$-conjugate,
+giving two affine orbits by (2).
+\end{example}
+
+\begin{thebibliography}{9}
+\bibitem{Ali} Faryad Ali,
+\href{https://researchspace.ukzn.ac.za/items/688883e8-995a-4fd7-909b-34d2dbfd5468}{\emph{Fischer-Clifford Theory for Split and Non-Split Group Extensions}},
+PhD thesis, University of Natal (2001).
+\bibitem{BNN} V.~G. Bardakov, T.~R. Nasybullov and M.~V. Neshchadim,
+\emph{Twisted conjugacy classes of the unit element},
+\href{https://arxiv.org/abs/1303.0941v2}{arXiv:1303.0941v2} (2013).
+\bibitem{BL} S.~T. Burkett and M.~L. Lewis,
+\href{https://doi.org/10.5802/crmath.185}{\emph{GVZ-groups, Flat groups, and CM-Groups}},
+C. R. Math. \textbf{359} (2021), 355--361.
+\bibitem{F} B. Fischer, \href{https://doi.org/10.1007/978-3-0348-8658-1_1}{\emph{Clifford-Matrices}},
+Progr. Math. \textbf{95} (1991), 1--16.
+\bibitem{KS} Yasamin Khaefi and Fateme Sadat Seiedali,
+\emph{On subgroup perfect codes and regular sets in generalized Cayley graphs},
+\href{https://arxiv.org/abs/2611.00893v1}{arXiv:2611.00893v1} (2026).
+\bibitem{MN} M. Mecky and J. Neub\"user,
+\href{https://doi.org/10.1017/S0004972700004378}{\emph{Some remarks on the computation of conjugacy classes of soluble groups}},
+Bull. Austral. Math. Soc. \textbf{40} (1989), 281--292.
+\bibitem{Mu} M. Murai,
+\href{https://ocu-omu.repo.nii.ac.jp/records/2009395}{\emph{Characterizations of $p$-nilpotent groups}},
+Osaka J. Math. \textbf{31} (1994), 1--8.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
